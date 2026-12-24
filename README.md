@@ -6,15 +6,13 @@ explores it, cleans it, and writes the cleaned result back as a new table.
 ## Project Structure
 
 ```
-├── space_tourism_pipeline.ipynb   # main pipeline notebook
-├── space_tourism_bookings.csv     # sample dataset (10,180 rows x 31 columns)
-├── Project_Description.pdf        # original project brief
-├── README.md
-├── .env.example                   # template for DB connection settings
-├── .gitignore
-├── eda_before/                    # charts generated from the raw data
-└── eda_after/                     # same charts regenerated on the cleaned data
+├── space_tourism_pipeline.ipynb         # main pipeline notebook: EDA, cleaning, charts
+├── space_tourism_bookings_cleaned.xlsx  # cleaned output, 10,000 rows x 30 columns
+├── Project_Description.pdf              # original project brief
+└── README.md
 ```
+
+The raw input (`space_tourism_bookings.csv`, 10,180 rows x 31 columns) is not included in this repository, and neither are the `eda_before/` and `eda_after/` chart folders — the charts are generated when the notebook runs and appear inline in it.
 
 ## Setup
 
@@ -23,9 +21,10 @@ explores it, cleans it, and writes the cleaned result back as a new table.
    pip install pandas numpy matplotlib seaborn sqlalchemy pyodbc python-dotenv
    ```
 2. Make sure **ODBC Driver 17 for SQL Server** is installed.
-3. Import `space_tourism_bookings.csv` into a SQL Server database
-   (table: `space_tourism_bookings`).
-4. Copy `.env.example` to `.env` and set your own values:
+3. Import the raw `space_tourism_bookings.csv` (not in this repo) into a SQL Server
+   database (table: `space_tourism_bookings`). The cleaned result of a full run is
+   included here as `space_tourism_bookings_cleaned.xlsx`.
+4. Create a `.env` file with your own values:
    ```
    DB_SERVER=YOUR_SERVER_NAME
    DB_DATABASE=space_tourism_bookings
@@ -33,7 +32,7 @@ explores it, cleans it, and writes the cleaned result back as a new table.
    DB_TRUSTED_CONNECTION=yes
    ```
    Windows Authentication is used, so no username/password is required.
-   **`.env` is gitignored** — never commit real server names or credentials.
+   Keep `.env` out of git — never commit real server names or credentials.
 5. Run the notebook top to bottom. Charts are saved automatically into
    `eda_before/` and `eda_after/` as PNG files.
 
@@ -82,9 +81,10 @@ explores it, cleans it, and writes the cleaned result back as a new table.
 - **Table:** `space_tourism_cleaned` in SQL Server
 - **Shape:** 10,000 rows × 30 columns
 - **Missing values remaining:** ~15,183 (all within the 4 structurally-missing columns)
-- **Charts:** saved as PNG files in `eda_before/` (raw data) and `eda_after/`
-  (cleaned data) — histograms, boxplots, correlation heatmap, and category
-  frequency bar charts for direct before/after comparison
+- **Charts:** the notebook writes them to `eda_before/` (raw data) and `eda_after/`
+  (cleaned data) as PNG files when it runs — histograms, boxplots, correlation
+  heatmap, and category frequency bar charts for direct before/after comparison.
+  They are not stored in this repository; the outputs are inline in the notebook
 
 ## Business Questions & Findings
 
