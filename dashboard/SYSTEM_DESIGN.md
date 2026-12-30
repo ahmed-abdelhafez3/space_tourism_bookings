@@ -4,7 +4,7 @@
 
 ## Decision and scope
 
-Mission planners need a count of reservations by launch date. Finance needs the USD value of confirmed bookings. A single reservation can be pending or cancelled, so the two measures use different status filters. The report does not process payments or predict launches.
+Mission planners need a count of reservations by booking date. Finance needs the USD value of confirmed bookings. A single reservation can be pending or cancelled, so the two measures use different status filters. The report does not process payments or predict launches.
 
 ## Data flow
 
@@ -22,7 +22,7 @@ This is a logical flow. The Excel snapshot is the reconciliation reference. A sc
 
 ## Data contract and interactions
 
-One row per booking_id. Group by destination, launch_provider and launch_date. Use booking_created_at only for booking cohorts. Never add local currency prices across currencies. Filter the launch period, select a mission and compare its count with its share of confirmed USD. Clear filters before reconciling. Keep passenger and medical fields out of summary views.
+One row per booking_id. The Calendar filters Bookings by booking creation date. Launch date is a separate attribute. Provider, Site, Destination, Cabin, Channel, Status and Tier each filter Bookings in one direction. Never add local currency prices across currencies. Filter the booking period, select a mission and compare its count with its share of confirmed USD. Clear filters before reconciling. Keep passenger and medical fields out of summary views.
 
 ## Acceptance checks
 
