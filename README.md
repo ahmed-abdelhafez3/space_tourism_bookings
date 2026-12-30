@@ -1,4 +1,31 @@
-# Space Tourism Bookings — EDA & Data Cleaning Pipeline
+# Orbit · Space tourism bookings
+
+[Power BI report](dashboard/Orbit.pbix) · [View six pages as PDF](dashboard/Orbit.pdf) · [System analysis & design](dashboard/SYSTEM_DESIGN.md) · [Cleaning notebook](space_tourism_pipeline.ipynb)
+
+**My role · Data cleaning and preparation.** I cleaned the raw booking data using Python and SQL Server. I standardized inconsistent labels and dates, handled 4,517 missing values and removed 180 duplicate rows. The [cleaned Excel workbook](space_tourism_bookings_cleaned.xlsx) contains 10,000 unique booking IDs across 30 columns. The pipeline and before/after checks are documented below.
+
+**Which missions drive booking volume, and which carry the most confirmed value?** Across 10,000 reservations, the two rankings diverge. The dataset includes future launch dates. Treat these figures as a booking scenario, not realized revenue.
+
+![Orbit overview with reservation status, launch trends and mission mix](dashboard/overview.png)
+
+## Mission mix
+
+| Destination | All bookings | Confirmed ticket value (USD) |
+| --- | ---: | ---: |
+| Lunar Flyby | 1,481 | $152.23B |
+| ISS Visit | 1,507 | $71.72B |
+| Mars Flyby (Reservation) | 507 | $54.72B |
+| Orbital Hotel Stay | 970 | $7.61B |
+| Low Earth Orbit | 1,999 | $4.60B |
+| Suborbital Hop | 3,536 | $1.68B |
+
+- **Demand planning.** Suborbital Hop accounts for 35.36% of reservations. Use booking volume to plan service capacity.
+- **Exposure.** Lunar Flyby accounts for 14.81% of bookings and 52.03% of confirmed value. Stress-test its cancellation exposure separately.
+- **Conversion.** 6,506 bookings are confirmed, 1,445 waitlisted, 804 pending payment and 1,245 cancelled. Split follow-up into seat availability and payment resolution.
+
+Open the PBIX in Power BI Desktop. Start with Overview, then use Trends, Missions, Passengers and Operations to investigate the summary on Decisions. Clear filters to reproduce the totals. Refresh may require changing the data source path.
+
+## Data preparation
 
 An end-to-end pipeline that reads raw space tourism booking data from SQL Server,
 explores it, cleans it, and writes the cleaned result back as a new table.
@@ -6,6 +33,7 @@ explores it, cleans it, and writes the cleaned result back as a new table.
 ## Project Structure
 
 ```
+├── dashboard/                         # Power BI, PDF, overview and system design
 ├── space_tourism_pipeline.ipynb         # main pipeline notebook: EDA, cleaning, charts
 ├── space_tourism_bookings_cleaned.xlsx  # cleaned output, 10,000 rows x 30 columns
 ├── Project_Description.pdf              # original project brief
