@@ -36,6 +36,6 @@ Open the PBIX in Power BI Desktop. Start with Overview, then use Trends, Mission
 
 ## Reproducing the analysis
 
-Use the workbook and PDF to inspect results without a database. To rerun the notebook, load the original CSV (excluded from this public repository) into a local SQL Server database and table named `space_tourism_bookings`. Install ODBC Driver 17 and Python packages pandas, numpy, matplotlib, seaborn, sqlalchemy and pyodbc. Configure the server in the connection cell and use Windows authentication. Run in a dedicated development database because the final cell replaces `space_tourism_cleaned`. Charts are displayed inline.
+Use the workbook and PDF to inspect results without a database. To rerun the notebook, load the original CSV (excluded from this public repository) into a local SQL Server database and table named `space_tourism_bookings`. Install ODBC Driver 17 and Python packages pandas, numpy, matplotlib, seaborn, sqlalchemy and pyodbc. Set the DB_SERVER environment variable (default localhost) and use Windows authentication. Run in a dedicated development database because the final cell replaces `space_tourism_cleaned`. Run the cells to display charts inline. Saved outputs are omitted to keep record-level previews out of the notebook.
 
 [Project brief](Project_Description.pdf) · [DAX measures](dashboard/Measures.md)
